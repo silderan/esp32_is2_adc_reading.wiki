@@ -30,7 +30,7 @@ That limitation implies...
 5. So, data is delayed even more. Generaly, it's real_delay = buffer_reading_time * (buffer_count - 1), if we read when all buffers are full  (see later explanation about that)
 
 There is something more to say.\
-If you read from I2S fast enough as I2S is able to read ADC, your read will be slowed down because I2S will wait until internal memory buffer is filled so you'll get all buffer data.\
+If you read from I2S faster than I2S is able to read from ADC, your read will be slowed down because I2S will wait until internal memory buffer is filled so you'll get all buffer data.\
 This behaviour can be changed by defining a maximum of CPU ticks allowed for you to read from I2S. So, after that time expires, i2s_read will return with bufferLen < bufferReadedFrames.\
 IMHO, this is a bad desing idea, because we'll need to calculate this CPU ticks if our code is able to process any data lenght readed as quick as it comes rather that wait until it's full. I didn't make any tests limiting CPU ticks when reading from I2S.\
 ESP32 doc (https://docs.espressif.com/projects/esp-idf/en/v4.2.3/esp32/api-reference/peripherals/i2s.html#_CPPv48i2s_read10i2s_port_tPv6size_tP6size_t10TickType_t) is far from good at this (and other function) details. No word about what happen if no or some data is available before ticks run out.\
